@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Registro de profesores{% endblock %}
+{% block descripcion %}Regístrate gratis en Nexora y publica tus clases de apoyo escolar en La Luján y alrededores.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-7">
+            <section class="card">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 fw-bold mb-1">Publica tus clases gratis</h1>
+                    <p class="text-body-secondary mb-4">Crea tu cuenta de profesor o centro. Las familias te escribirán directo a tu WhatsApp.</p>
+
+                    <form action="{{ url_for('profesor.registro') }}" method="post" enctype="multipart/form-data">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="nombre" class="form-label">Nombre del profesor o del centro *</label>
+                                <input type="text" id="nombre" name="nombre" class="form-control" required minlength="3" maxlength="80"
+                                       value="{{ request.form.nombre }}" autocomplete="name">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Correo electrónico *</label>
+                                <input type="email" id="email" name="email" class="form-control" required
+                                       value="{{ request.form.email }}" autocomplete="email">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="whatsapp" class="form-label">Número de WhatsApp *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">+591</span>
+                                    <input type="tel" id="whatsapp" name="whatsapp" class="form-control" required
+                                           pattern="[67][0-9]{7}" title="8 dígitos, empieza con 6 o 7. Ejemplo: 71234567"
+                                           placeholder="71234567" value="{{ request.form.whatsapp }}" autocomplete="tel">
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <label for="bio" class="form-label">Cuéntales sobre ti</label>
+                                <textarea id="bio" name="bio" class="form-control" rows="3" maxlength="300"
+                                          placeholder="Tu experiencia, estudios o lo que hace especiales tus clases.">{{ request.form.bio }}</textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="foto" class="form-label">Foto de perfil (opcional)</label>
+                                <input type="file" id="foto" name="foto" class="form-control" accept=".png,.jpg,.jpeg,.webp">
+                                <div class="form-text">PNG, JPG o WEBP de hasta 2 MB.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="password" class="form-label">Contraseña *</label>
+                                <input type="password" id="password" name="password" class="form-control" required minlength="6" autocomplete="new-password">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="confirmar" class="form-label">Repite la contraseña *</label>
+                                <input type="password" id="confirmar" name="confirmar" class="form-control" required minlength="6" autocomplete="new-password">
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary w-100">Crear mi cuenta</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <p class="text-center small mt-4 mb-0">¿Ya tienes cuenta? <a href="{{ url_for('profesor.login') }}">Inicia sesión</a></p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

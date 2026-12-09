@@ -1,0 +1,83 @@
+{#  Un solo formulario para CREAR y EDITAR.
+    - Si "clase" es None  -> es una clase nueva (campos vacíos).
+    - Si "clase" tiene datos -> se rellenan los campos para editar. #}
+{% extends 'base.html' %}
+
+{% block titulo %}{{ 'Editar clase' if clase else 'Nueva clase' }}{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <a href="{{ url_for('profesor.panel') }}" class="link-secondary small"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver a mi panel</a>
+
+            <section class="card mt-3">
+                <div class="card-body p-4 p-md-5">
+                    <h1 class="h3 fw-bold mb-4">{{ 'Editar clase' if clase else 'Publicar una clase' }}</h1>
+
+                    <form method="post">
+                        <div class="row g-3">
+                            <!-- Materia: las subcategorías agrupadas por categoría con <optgroup> -->
+                            <div class="col-md-6">
+                                <label for="subcategoria_id" class="form-label">Materia *</label>
+                                <select id="subcategoria_id" name="subcategoria_id" class="form-select" required>
+                                    <option value="">Elige la materia</option>
+                                    {% for grupo in subcategorias|groupby('categoria') %}
+                                    <optgroup label="{{ grupo.grouper }}">
+                                        {% for s in grupo.list %}
+                                        <option value="{{ s.id }}" {% if clase and clase.subcategoria_id == s.id %}selected{% endif %}>{{ s.nombre }}</option>
+                                        {% endfor %}
+                                    </optgroup>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="nivel" class="form-label">Nivel *</label>
+                                <select id="nivel" name="nivel" class="form-select" required>
+                                    <option value="">Elige el nivel</option>
+                                    {% for n in niveles %}
+                                    <option value="{{ n }}" {% if clase and clase.nivel == n %}selected{% endif %}>{{ n }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="zona" class="form-label">Zona *</label>
+                                <select id="zona" name="zona" class="form-select" required>
+                                    <option value="">Elige la zona</option>
+                                    {% for z in zonas %}
+                                    <option value="{{ z }}" {% if clase and clase.zona == z %}selected{% endif %}>{{ z }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="precio" class="form-label">Precio por mes (Bs) *</label>
+                                <input type="number" id="precio" name="precio" class="form-control" required min="0" step="1"
+                                       value="{{ '%.0f'|format(clase.precio) if clase else '' }}">
+                            </div>
+                            <div class="col-12">
+                                <label for="horario" class="form-label">Horario *</label>
+                                <input type="text" id="horario" name="horario" class="form-control" required maxlength="80"
+                                       placeholder="Ej.: Lun, Mié y Vie 15:00 - 17:00" value="{{ clase.horario if clase else '' }}">
+                            </div>
+                            <div class="col-12">
+                                <label for="descripcion" class="form-label">Descripción *</label>
+                                <textarea id="descripcion" name="descripcion" class="form-control" rows="3" required maxlength="400"
+                                          placeholder="¿Qué temas enseñas y cómo son tus clases?">{{ clase.descripcion if clase else '' }}</textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="logros" class="form-label">Logros o resultados (opcional)</label>
+                                <input type="text" id="logros" name="logros" class="form-control" maxlength="150"
+                                       placeholder="Ej.: El 80% de mis estudiantes subió su nota" value="{{ clase.logros or '' if clase else '' }}">
+                            </div>
+                            <div class="col-12 d-flex gap-2 justify-content-end">
+                                <button type="submit" class="btn btn-primary">{{ 'Guardar cambios' if clase else 'Publicar clase' }}</button>
+                                <a href="{{ url_for('profesor.panel') }}" class="btn btn-outline-secondary">Cancelar</a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}

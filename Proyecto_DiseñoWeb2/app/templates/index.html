@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Inicio{% endblock %}
+
+{% block contenido %}
+
+<!-- HERO: mensaje principal y llamado a la acción -->
+<section class="hero bg-body-tertiary border-bottom">
+    <div class="container py-5 text-center aparecer">
+        <p class="text-primary fw-semibold mb-2"><i class="bi bi-geo-alt" aria-hidden="true"></i> La Luján y alrededores</p>
+        <h1 class="display-6 fw-bold mb-3">Clases de apoyo escolar cerca de tu casa</h1>
+        <p class="lead text-body-secondary mx-auto mb-4 ancho-lectura">Compara horarios y precios, y escríbele al profesor por WhatsApp. Sin registrarte.</p>
+        <a href="{{ url_for('servicios.servicios') }}" class="btn btn-primary btn-lg px-4">Buscar clases</a>
+    </div>
+</section>
+
+<!-- CATEGORÍAS -->
+<section class="container py-5">
+    <h2 class="titulo-seccion mb-4">Categorías</h2>
+    <div class="row row-cols-2 row-cols-md-4 g-3">
+        {% for cat in categorias %}
+        <div class="col">
+            <a href="{{ url_for('servicios.categoria', categoria_id=cat.id) }}" class="card h-100 tarjeta text-decoration-none p-3">
+                <i class="bi bi-{{ cat.icono }} fs-3 text-{{ cat.color }}-emphasis" aria-hidden="true"></i>
+                <span class="fw-semibold mt-2">{{ cat.nombre }}</span>
+                <span class="small text-body-secondary">{{ cat.total_clases }} clase{{ '' if cat.total_clases == 1 else 's' }}</span>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CLASES DESTACADAS -->
+<section class="container pb-5">
+    <h2 class="titulo-seccion mb-4">Clases más consultadas</h2>
+    <div class="row g-4">
+        {% for c in populares %}
+            {% include '_tarjeta_clase.html' %}
+        {% endfor %}
+    </div>
+</section>
+
+<!-- TESTIMONIOS en carrusel (de ejemplo: reemplazar por testimonios reales) -->
+<section class="bg-body-tertiary py-5">
+    <div class="container">
+        <h2 class="titulo-seccion text-center mb-4">Lo que dicen las familias</h2>
+        <div id="carrusel-testimonios" class="carousel carousel-dark slide mx-auto ancho-lectura" data-bs-ride="carousel">
+            <div class="carousel-inner text-center">
+                <div class="carousel-item active">
+                    <blockquote class="testimonio">
+                        <p class="fs-5">Encontré a la profe de matemáticas a tres cuadras de mi casa. Mi hijo subió su nota en un trimestre.</p>
+                    </blockquote>
+                    <p class="small text-body-secondary">Mamá de Daniel, 5to de secundaria</p>
+                </div>
+                <div class="carousel-item">
+                    <blockquote class="testimonio">
+                        <p class="fs-5">Me gustó ver los precios y horarios antes de escribir. Todo se coordinó por WhatsApp en un rato.</p>
+                    </blockquote>
+                    <p class="small text-body-secondary">Papá de Valeria, 3ro de primaria</p>
+                </div>
+                <div class="carousel-item">
+                    <blockquote class="testimonio">
+                        <p class="fs-5">Publicar mi clase fue fácil y ahora me escriben familias del barrio que antes no me conocían.</p>
+                    </blockquote>
+                    <p class="small text-body-secondary">Profesora de inglés</p>
+                </div>
+            </div>
+            <div class="carousel-indicators position-static mt-3 mb-0">
+                <button type="button" data-bs-target="#carrusel-testimonios" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Testimonio 1"></button>
+                <button type="button" data-bs-target="#carrusel-testimonios" data-bs-slide-to="1" aria-label="Testimonio 2"></button>
+                <button type="button" data-bs-target="#carrusel-testimonios" data-bs-slide-to="2" aria-label="Testimonio 3"></button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LLAMADO A LOS PROFESORES -->
+<section class="container py-5 text-center">
+    <h2 class="h4 fw-bold">¿Das clases en La Luján?</h2>
+    <p class="text-body-secondary">Publica tus clases gratis y deja que las familias te encuentren.</p>
+    <a href="{{ url_for('profesor.registro') }}" class="btn btn-outline-primary">Publicar mis clases</a>
+</section>
+
+{% endblock %}

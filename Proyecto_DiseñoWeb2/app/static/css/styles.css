@@ -1,0 +1,165 @@
+/* =====================================================================
+   NEXORA - Estilos propios (diseño simple)
+   El diseño lo da Bootstrap 5. Aquí solo va UN ejemplo de cada
+   requisito de la consigna, comentado.
+   ===================================================================== */
+
+
+/* 1. PERSONALIZACIÓN: sobrescribir variables de Bootstrap */
+:root {
+    --bs-border-radius: 0.5rem;
+    --bs-border-radius-lg: 0.75rem;
+    --bs-body-line-height: 1.6;
+    --nx-sombra: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);  /* variable propia */
+}
+
+
+/* 2. MODELO DE CAJA */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.ancho-lectura {
+    max-width: 40rem;  /* líneas de texto cómodas de leer */
+}
+
+.lista-datos li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+}
+
+
+/* 3. FLEXBOX: ícono a la izquierda y texto a la derecha / pie de página */
+.encabezado-icono {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+
+/* 4. CSS GRID: galería */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.galeria-item {
+    margin: 0;
+}
+
+.galeria-item img {
+    display: block;
+    width: 100%;
+    height: 12rem;
+    object-fit: cover;
+    border-radius: var(--bs-border-radius);
+}
+
+.galeria-item figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    color: var(--bs-secondary-color);
+}
+
+
+/* 5. PSEUDO-CLASES: :hover, :focus y :nth-child */
+.tarjeta {
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--nx-sombra);
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.2);
+}
+
+.tabla-horarios tbody tr:nth-child(even) td {
+    background-color: var(--bs-tertiary-bg);
+}
+
+
+/* 6. PSEUDO-ELEMENTOS: ::after y ::before */
+.titulo-seccion {
+    font-weight: 700;
+}
+
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 0.2rem;
+    margin-top: 0.5rem;
+    background-color: var(--bs-primary);
+}
+
+.titulo-seccion.text-center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.testimonio::before {
+    content: "\201C";  /* comilla de apertura */
+    display: block;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--bs-primary);
+}
+
+
+/* 7. ANIMACIÓN: @keyframes */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.aparecer {
+    animation: aparecer 0.6s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aparecer,
+    .tarjeta {
+        animation: none;
+        transition: none;
+    }
+}
+
+
+/* 8. RESPONSIVE: media queries (tablet y móvil) */
+@media (max-width: 991.98px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    .pie {
+        justify-content: center;
+        text-align: center;
+    }
+}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Nosotros{% endblock %}
+{% block descripcion %}Historia, misión, visión y equipo docente de Nexora, la red de apoyo escolar de La Luján y alrededores.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+
+    <!-- HISTORIA, MISIÓN Y VISIÓN -->
+    <section class="mb-5 aparecer">
+        <h1 class="titulo-seccion mb-3">Nuestra historia</h1>
+        <p class="ancho-lectura">En los barrios cercanos a la Av. Virgen de Luján hay profesores particulares y pequeños centros de apoyo escolar que hacen un gran trabajo, pero que las familias no conocen porque no tienen presencia en internet.</p>
+        <p class="ancho-lectura">Nexora nació como un proyecto de estudiantes de Ingeniería de Sistemas para reunirlos en un solo lugar, donde cada profesor publica sus clases y los padres las encuentran y contactan sin complicaciones.</p>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-6">
+                <h2 class="h5 fw-bold"><i class="bi bi-bullseye text-primary" aria-hidden="true"></i> Misión</h2>
+                <p class="text-body-secondary mb-0">Dar visibilidad a los profesores y centros de apoyo escolar de La Luján y alrededores, conectándolos de forma simple con las familias.</p>
+            </div>
+            <div class="col-md-6">
+                <h2 class="h5 fw-bold"><i class="bi bi-eye text-primary" aria-hidden="true"></i> Visión</h2>
+                <p class="text-body-secondary mb-0">Ser el punto de encuentro del apoyo escolar en los barrios de Santa Cruz, impulsando la formalización de los docentes independientes.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO DOCENTE -->
+    <section class="mb-5">
+        <h2 class="titulo-seccion mb-4">Equipo docente</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+            {% for p in profesores %}
+            <div class="col">
+                <article class="card h-100 tarjeta">
+                    <div class="card-body encabezado-icono">
+                        <img src="{{ url_for('static', filename='img/profesores/' ~ p.foto) }}" alt="Foto de {{ p.nombre }}"
+                             class="rounded-circle object-fit-cover" width="56" height="56" loading="lazy">
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">{{ p.nombre }}</h3>
+                            <p class="small text-body-secondary mb-0">{{ p.bio or 'Profesor de Nexora.' }}</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- VIDEO DE PRESENTACIÓN -->
+    <section class="mb-5">
+        <h2 class="titulo-seccion mb-4">Video de presentación</h2>
+        <div class="row"><div class="col-lg-8">
+        <div class="ratio ratio-16x9 rounded overflow-hidden">
+            <!-- Reemplazar por el video del equipo (cambiar el código al final de la URL) -->
+            <iframe src="https://www.youtube-nocookie.com/embed/P8a2zL1SttU" title="Video de presentación de Nexora"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        </div></div>
+    </section>
+
+    <!-- GALERÍA (CSS Grid). Reemplazar por fotos reales -->
+    <section>
+        <h2 class="titulo-seccion mb-4">Galería</h2>
+        <div class="galeria">
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/matematicas.svg') }}" alt="Clase de matemáticas" width="1200" height="800" loading="lazy"><figcaption>Matemáticas</figcaption></figure>
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/computacion.svg') }}" alt="Sala de computación" width="1200" height="800" loading="lazy"><figcaption>Informática</figcaption></figure>
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/ingles.svg') }}" alt="Clase de inglés" width="1200" height="800" loading="lazy"><figcaption>Inglés</figcaption></figure>
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/belleza.svg') }}" alt="Taller de belleza integral" width="1200" height="800" loading="lazy"><figcaption>Belleza</figcaption></figure>
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/musica.svg') }}" alt="Clase de guitarra" width="1200" height="800" loading="lazy"><figcaption>Música</figcaption></figure>
+            <figure class="galeria-item"><img src="{{ url_for('static', filename='img/galeria/biblioteca.svg') }}" alt="Tareas dirigidas" width="1200" height="800" loading="lazy"><figcaption>Tareas dirigidas</figcaption></figure>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ cat.nombre }}{% endblock %}
+{% block descripcion %}Clases de {{ cat.nombre }} en La Luján y alrededores: horarios, precios y contacto por WhatsApp.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+
+    <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="{{ url_for('servicios.servicios') }}">Servicios</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ cat.nombre }}</li>
+        </ol>
+    </nav>
+
+    <!-- Encabezado con el ícono en el color de la categoría -->
+    <header class="encabezado-icono mb-4">
+        <i class="bi bi-{{ cat.icono }} fs-1 text-{{ cat.color }}-emphasis" aria-hidden="true"></i>
+        <div>
+            <h1 class="h2 fw-bold mb-0">{{ cat.nombre }}</h1>
+            <p class="text-body-secondary mb-0">{{ cat.descripcion }}</p>
+        </div>
+    </header>
+
+    <!-- Subcategorías -->
+    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Subcategorías">
+        <a href="{{ url_for('servicios.categoria', categoria_id=cat.id, nivel=nivel, zona=zona) }}"
+           class="btn btn-sm rounded-pill {{ 'btn-' ~ cat.color if not sub else 'btn-outline-secondary' }}">Todas</a>
+        {% for s in subcategorias %}
+        <a href="{{ url_for('servicios.categoria', categoria_id=cat.id, sub=s.id, nivel=nivel, zona=zona) }}"
+           class="btn btn-sm rounded-pill {{ 'btn-' ~ cat.color if sub == s.id else 'btn-outline-secondary' }}">{{ s.nombre }}</a>
+        {% endfor %}
+    </nav>
+
+    <!-- Filtros (formulario GET) -->
+    <form class="row g-2 mb-4" method="get" action="{{ url_for('servicios.categoria', categoria_id=cat.id) }}">
+        {% if sub %}<input type="hidden" name="sub" value="{{ sub }}">{% endif %}
+        <div class="col-12 col-sm-5">
+            <label for="filtro-nivel" class="visually-hidden">Nivel</label>
+            <select id="filtro-nivel" name="nivel" class="form-select">
+                <option value="">Todos los niveles</option>
+                {% for n in niveles %}
+                <option value="{{ n }}" {% if n == nivel %}selected{% endif %}>{{ n }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm-5">
+            <label for="filtro-zona" class="visually-hidden">Zona</label>
+            <select id="filtro-zona" name="zona" class="form-select">
+                <option value="">Todas las zonas</option>
+                {% for z in zonas %}
+                <option value="{{ z }}" {% if z == zona %}selected{% endif %}>{{ z }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm-2">
+            <button type="submit" class="btn btn-outline-secondary w-100">Filtrar</button>
+        </div>
+    </form>
+
+    <!-- Resultados -->
+    <section>
+        <h2 class="h6 text-body-secondary mb-3">{{ clases|length }} clase{{ '' if clases|length == 1 else 's' }} encontrada{{ '' if clases|length == 1 else 's' }}</h2>
+        {% if clases %}
+        <div class="row g-4">
+            {% for c in clases %}
+                {% include '_tarjeta_clase.html' %}
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-body-secondary py-4">No hay clases con esos filtros. <a href="{{ url_for('servicios.categoria', categoria_id=cat.id) }}">Ver todas</a>.</p>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

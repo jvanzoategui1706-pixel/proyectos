@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Contacto{% endblock %}
+{% block descripcion %}Escribe al equipo de Nexora: publica tus clases, resuelve dudas de tu cuenta o reporta una publicación.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+
+    <h1 class="titulo-seccion mb-2">Contacto con Nexora</h1>
+    <p class="text-body-secondary mb-4 ancho-lectura">Para publicar tus clases, resolver un problema con tu cuenta o reportar una publicación.
+        Si buscas a un profesor, escríbele desde su clase en <a href="{{ url_for('servicios.servicios') }}">Servicios</a>.</p>
+
+    <div class="row g-5">
+        <!-- FORMULARIO (validación HTML5) -->
+        <section class="col-lg-7">
+            <h2 class="visually-hidden">Formulario de contacto</h2>
+            <form action="{{ url_for('contact.contacto') }}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="nombre" class="form-label">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control" required minlength="3" maxlength="80" autocomplete="name">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="email" class="form-label">Correo electrónico</label>
+                        <input type="email" id="email" name="email" class="form-control" required autocomplete="email">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="telefono" class="form-label">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control" required pattern="[0-9]{7,8}"
+                               title="7 u 8 dígitos, sin espacios" autocomplete="tel">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="motivo" class="form-label">Motivo</label>
+                        <select id="motivo" name="motivo" class="form-select" required>
+                            <option value="">Elige una opción</option>
+                            {% for m in motivos %}
+                            <option value="{{ m }}">{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <label for="mensaje" class="form-label">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" class="form-control" rows="5" required minlength="10" maxlength="1000"></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary px-4">Enviar mensaje</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- DATOS Y MAPA -->
+        <aside class="col-lg-5">
+            <h2 class="h5 fw-bold mb-3">Datos de contacto</h2>
+            <ul class="list-unstyled small lista-datos">
+                <li><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ nexora.direccion }}</li>
+                <li><i class="bi bi-envelope" aria-hidden="true"></i> <a href="mailto:{{ nexora.email }}">{{ nexora.email }}</a></li>
+                <li><i class="bi bi-telephone" aria-hidden="true"></i> {{ nexora.telefono }}</li>
+                <li><i class="bi bi-clock" aria-hidden="true"></i> {{ nexora.horario }}</li>
+            </ul>
+            <div class="ratio ratio-4x3 rounded overflow-hidden border">
+                <iframe src="https://maps.google.com/maps?q=Avenida%20Virgen%20de%20Luj%C3%A1n%2C%20Santa%20Cruz%20de%20la%20Sierra&amp;z=15&amp;output=embed"
+                        title="Mapa de la zona de la Av. Virgen de Luján, Santa Cruz de la Sierra" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </aside>
+    </div>
+
+</div>
+{% endblock %}

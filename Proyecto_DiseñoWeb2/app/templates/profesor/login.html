@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Ingreso de profesores{% endblock %}
+{% block descripcion %}Ingresa a tu panel de profesor en Nexora para publicar y administrar tus clases.{% endblock %}
+
+{% block contenido %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-7 col-lg-5">
+            <section class="card">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h1 class="h3 fw-bold mb-1">Soy profesor</h1>
+                        <p class="text-body-secondary mb-0">Ingresa para administrar tus clases.</p>
+                    </div>
+
+                    <form action="{{ url_for('profesor.login') }}" method="post">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo electrónico</label>
+                            <input type="email" id="email" name="email" class="form-control" required
+                                   value="{{ request.form.email }}" autocomplete="email">
+                        </div>
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+                    </form>
+
+                    <p class="text-center small mt-4 mb-0">¿Aún no publicas en Nexora? <a href="{{ url_for('profesor.registro') }}">Regístrate gratis</a></p>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
