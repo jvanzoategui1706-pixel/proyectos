@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexora | Clases de apoyo escolar en La Luján</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== ENCABEZADO / NAVEGACIÓN ===== -->
+  <header class="encabezado">
+    <div class="contenedor nav">
+      <a href="#inicio" class="logo">Nexora</a>
+      <button class="btn-menu" id="btnMenu" aria-label="Abrir menú">☰</button>
+      <nav class="menu" id="menu">
+        <a href="#clases">Clases</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#publicar" class="btn btn-claro">Publica tu clase</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PORTADA ===== -->
+  <section class="portada" id="inicio">
+    <div class="contenedor">
+      <h1>Encuentra clases de apoyo escolar cerca de tu casa</h1>
+      <p>Profesores de La Luján, Distrito 8, Plan 3000 y Pampa de la Isla. Contacta directo por WhatsApp.</p>
+      <input type="text" id="buscador" class="buscador" placeholder="Busca una materia o un profesor...">
+    </div>
+  </section>
+
+  <!-- ===== CLASES ===== -->
+  <section class="seccion" id="clases">
+    <div class="contenedor">
+      <h2>Clases disponibles</h2>
+
+      <!-- Filtro por materia (los botones se crean con JavaScript) -->
+      <div class="categorias" id="categorias"></div>
+
+      <!-- Filtro por zona -->
+      <div class="filtro-zona">
+        <label for="zona">Zona:</label>
+        <select id="zona">
+          <option value="Todas">Todas</option>
+          <option value="La Luján">La Luján</option>
+          <option value="Distrito 8">Distrito 8</option>
+          <option value="Plan 3000">Plan 3000</option>
+          <option value="Pampa de la Isla">Pampa de la Isla</option>
+        </select>
+      </div>
+
+      <!-- Aquí JavaScript dibuja las tarjetas de los profesores -->
+      <div class="grilla" id="listaClases"></div>
+      <p class="sin-resultados" id="sinResultados">No hay clases con esos filtros.</p>
+    </div>
+  </section>
+
+  <!-- ===== CÓMO FUNCIONA ===== -->
+  <section class="seccion seccion-gris" id="como-funciona">
+    <div class="contenedor">
+      <h2>¿Cómo funciona?</h2>
+      <div class="pasos">
+        <div class="paso">
+          <span class="numero">1</span>
+          <h3>Busca</h3>
+          <p>Filtra por materia o zona y encuentra el profesor que necesitas.</p>
+        </div>
+        <div class="paso">
+          <span class="numero">2</span>
+          <h3>Contacta</h3>
+          <p>Escríbele al profesor por WhatsApp con un solo clic.</p>
+        </div>
+        <div class="paso">
+          <span class="numero">3</span>
+          <h3>Aprende</h3>
+          <p>Coordinen horario y precio directamente, sin intermediarios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMULARIO PARA PROFESORES ===== -->
+  <section class="seccion" id="publicar">
+    <div class="contenedor contenedor-angosto">
+      <h2>¿Eres profesor? Publica tu clase</h2>
+      <form id="formClase" class="formulario">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" required>
+
+        <label for="materia">Materia</label>
+        <select id="materia" required></select>
+
+        <label for="zonaForm">Zona</label>
+        <select id="zonaForm" required>
+          <option value="La Luján">La Luján</option>
+          <option value="Distrito 8">Distrito 8</option>
+          <option value="Plan 3000">Plan 3000</option>
+          <option value="Pampa de la Isla">Pampa de la Isla</option>
+        </select>
+
+        <label for="nivel">Nivel</label>
+        <select id="nivel" required>
+          <option value="Primaria">Primaria</option>
+          <option value="Secundaria">Secundaria</option>
+          <option value="Primaria y Secundaria">Primaria y Secundaria</option>
+        </select>
+
+        <label for="precio">Precio por hora (Bs)</label>
+        <input type="number" id="precio" min="1" required>
+
+        <label for="whatsapp">WhatsApp (8 dígitos)</label>
+        <input type="tel" id="whatsapp" pattern="[67][0-9]{7}" placeholder="7XXXXXXX" required>
+
+        <button type="submit" class="btn">Publicar clase</button>
+        <p class="mensaje" id="mensaje"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== PIE DE PÁGINA ===== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>Nexora</strong> · Clases de apoyo escolar en La Luján y alrededores</p>
+      <p>Proyecto formativo · Diseño Web I · 2026</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

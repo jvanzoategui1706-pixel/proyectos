@@ -1,0 +1,340 @@
+/* ===== VARIABLES: colores de la marca Nexora ===== */
+:root {
+  --principal: #2563eb;      /* azul */
+  --principal-oscuro: #1e40af;
+  --whatsapp: #25d366;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --fondo-gris: #f3f4f6;
+  --borde: #e5e7eb;
+  --radio: 10px;
+}
+
+/* ===== BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.contenedor {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contenedor-angosto {
+  max-width: 600px;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+  display: inline-block;
+  background: var(--principal);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: var(--radio);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--principal-oscuro);
+}
+
+.btn-claro {
+  background: white;
+  color: var(--principal);
+}
+
+.btn-claro:hover {
+  background: var(--fondo-gris);
+}
+
+/* ===== ENCABEZADO ===== */
+.encabezado {
+  background: var(--principal);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-menu {
+  display: none;           /* solo se ve en celular */
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+/* ===== PORTADA ===== */
+.portada {
+  background: var(--principal);
+  color: white;
+  text-align: center;
+  padding: 60px 0 80px;
+}
+
+.portada h1 {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.portada p {
+  margin-bottom: 28px;
+  opacity: 0.9;
+}
+
+.buscador {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--radio);
+  font-size: 1rem;
+}
+
+/* ===== SECCIONES ===== */
+.seccion {
+  padding: 60px 0;
+}
+
+.seccion-gris {
+  background: var(--fondo-gris);
+}
+
+/* ===== FILTROS ===== */
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* Cada botón de categoría toma su color desde JavaScript (--color) */
+.categoria {
+  border: 2px solid var(--color);
+  background: white;
+  color: var(--color);
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.categoria.activa {
+  background: var(--color);
+  color: white;
+}
+
+.filtro-zona {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.filtro-zona select {
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  margin-left: 8px;
+}
+
+/* ===== TARJETAS DE PROFESORES ===== */
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.tarjeta {
+  border: 1px solid var(--borde);
+  border-top: 5px solid var(--color);   /* color de la materia */
+  border-radius: var(--radio);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.etiqueta {
+  align-self: flex-start;
+  background: var(--color);
+  color: white;
+  font-size: 0.8rem;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.tarjeta h3 {
+  font-size: 1.15rem;
+}
+
+.dato {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+.precio {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.btn-whatsapp {
+  background: var(--whatsapp);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: var(--radio);
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+.btn-whatsapp:hover {
+  opacity: 0.9;
+}
+
+.contador {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+  text-align: center;
+}
+
+.sin-resultados {
+  display: none;
+  text-align: center;
+  color: var(--texto-suave);
+}
+
+/* ===== CÓMO FUNCIONA ===== */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: center;
+}
+
+.paso {
+  background: white;
+  padding: 30px 20px;
+  border-radius: var(--radio);
+}
+
+.numero {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  border-radius: 50%;
+  background: var(--principal);
+  color: white;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ===== FORMULARIO ===== */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formulario label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.formulario input,
+.formulario select {
+  padding: 10px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  font-size: 1rem;
+}
+
+.formulario .btn {
+  margin-top: 16px;
+}
+
+.mensaje {
+  text-align: center;
+  color: green;
+  font-weight: bold;
+}
+
+/* ===== PIE DE PÁGINA ===== */
+.pie {
+  background: var(--texto);
+  color: white;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* ===== RESPONSIVE (celulares) ===== */
+@media (max-width: 768px) {
+  .btn-menu {
+    display: block;
+  }
+
+  .menu {
+    display: none;            /* oculto hasta tocar ☰ */
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--principal);
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .menu.abierto {
+    display: flex;
+  }
+
+  .portada h1 {
+    font-size: 1.6rem;
+  }
+
+  .pasos {
+    grid-template-columns: 1fr;
+  }
+}
